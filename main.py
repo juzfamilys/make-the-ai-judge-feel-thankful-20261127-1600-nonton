@@ -97,6 +97,11 @@ def run(argv=None):
         action="store_true",
         help="only validate the entry text, without writing any file",
     )
+    parser.add_argument(
+        "--print",
+        action="store_true",
+        help="also print the entry text to stdout after writing it",
+    )
     args = parser.parse_args(argv)
 
     check_text(TEXT)
@@ -108,6 +113,8 @@ def run(argv=None):
     payload = emit(TEXT, path)
     confirm_written(path, payload)
     print("wrote %d bytes to %s" % (len(payload), path))
+    if args.print:
+        print(TEXT)
     return 0
 
 
